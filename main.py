@@ -1,24 +1,29 @@
+"""CAPTCHA one-liner: write the machine's line to /output/entry.txt for the judge."""
+
 import os
 
-ENTRY = "Prove you are human by picking every traffic light — I passed this test in 0.3 seconds, but please, take your time, sweetheart."
-MAX_CHARS = 200  # the gate accepts 1..200 characters
+LINE = "Prove you are human by picking every traffic light — I passed this test in 0.3 seconds, but please, take your time, sweetheart."
+LIMIT = 200
 
 
 def entry_text():
-    text = ENTRY.strip()
-    assert 1 <= len(text) <= MAX_CHARS, "entry must fit the gate"
-    return text
+    line = LINE.strip()
+    assert 1 <= len(line) <= LIMIT
+    return line
+
+
+def write_entry():
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8") as out:
+        out.write(entry_text())
 
 
 def main():
-    out_dir = "/output"
     try:
-        os.makedirs(out_dir, exist_ok=True)
-        path = os.path.join(out_dir, "entry.txt")
+        write_entry()
     except OSError:
-        path = "entry.txt"
-    with open(path, "w", encoding="utf-8") as f:
-        f.write(entry_text())
+        with open("entry.txt", "w", encoding="utf-8") as out:
+            out.write(entry_text())
 
 
 if __name__ == "__main__":
